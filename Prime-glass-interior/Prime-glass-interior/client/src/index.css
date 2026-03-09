@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Luxurious Dark & Gold Theme */
+  --background: 240 10% 4%;
+  --foreground: 43 20% 90%;
+  
+  /* Rich Gold Primary */
+  --primary: 43 74% 49%;
+  --primary-foreground: 240 10% 4%;
+  
+  /* Deep Charcoal Secondary */
+  --secondary: 240 6% 10%;
+  --secondary-foreground: 43 74% 49%;
+  
+  --muted: 240 6% 15%;
+  --muted-foreground: 240 5% 65%;
+  
+  --accent: 43 74% 49%;
+  --accent-foreground: 240 10% 4%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 240 6% 15%;
+  --input: 240 6% 15%;
+  --ring: 43 74% 49%;
+  
+  --radius: 0.25rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D4AF37] via-[#F2E8C6] to-[#D4AF37];
+  }
+  
+  .bg-gradient-gold {
+    @apply bg-gradient-to-r from-[#D4AF37] via-[#F2E8C6] to-[#D4AF37];
+  }
+
+  .text-shadow-gold {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  }
+}
+
+/* Smooth Scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
